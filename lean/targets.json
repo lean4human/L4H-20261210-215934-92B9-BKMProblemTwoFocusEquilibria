@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215934-92B9-BKMProblemTwoFocusEquilibria",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine whether the Benenti reductions defined below admit a rank-zero focus equilibrium. In other words, does there exist an admissible choice of dimensions and polynomials, and a phase point $a$ in the resulting system, such that $dH_i(a)=0$ for every $0\\le i<N$ and the span of the quadratic parts of the $H_i$ at $a$ has nondegenerate Williamson type with at least one focus–focus block?\n\nHere nondegenerate Williamson type means that some real linear symplectic coordinates on the tangent space at $a$ put that span into the direct sum of elliptic, hyperbolic, and focus–focus blocks. Each focus–focus block has two coordinate pairs and the generators $q_1p_1+q_2p_2$ and $q_1p_2-q_2p_1$ on its own coordinates.",
+          "title": "Do focus equilibria occur in the BKM Benenti reductions?",
+          "value": "The existence of a focus equilibrium determines whether these reductions support a singularity type that can produce Hamiltonian monodromy. It connects the rational separation function to the local symplectic geometry of the singular Liouville fibration."
+        },
+        "zh": {
+          "statement": "判定下述 Benenti 约化系统中是否存在秩零的焦点型平衡点。也就是说，能否选取符合条件的维数与多项式，并在所得系统的相空间中找到一点 $a$，使得每个 $0\\le i<N$ 都满足 $dH_i(a)=0$，且各 $H_i$ 在 $a$ 处的二次部分张成非退化的 Williamson 型，其中至少含一个焦点—焦点块？\n\n这里的非退化 Williamson 型是指，在 $a$ 处的切空间上，存在实线性辛坐标，使此张成空间成为椭圆块、双曲块和焦点—焦点块的直和。每个焦点—焦点块占用两对坐标，其自身坐标下的两个生成元为 $q_1p_1+q_2p_2$ 和 $q_1p_2-q_2p_1$。",
+          "title": "BKM 的 Benenti 约化系统中是否存在焦点型平衡点？",
+          "value": "判定焦点型平衡点的存在性，可确定这类约化是否具有可能产生哈密顿单值群效应的奇性，并把有理分离函数与奇异刘维尔纤维化的局部辛几何联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section 3, pp. 20–21, Problem 2, second bullet, final question on p. 21. Companion reductions in equations (18)–(24).",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev, and Matveev posed the question. Propositions 3.2 and 3.3 provide the integrals and the local separation formula for their construction.",
+        "revision": "474ccdd90d2e2b5a7205e30d1d59d3060456ef2f",
+        "sha256": "c7efd5f2c86f399890081742c2c7c867a41289e1910c67c7b7feaa540800edc7"
+      },
+      "state": "preparing",
+      "target_digest": "9eb317cec699952deb2356c1a41463155e0a571da6bd32b41e764aee616c5677"
+    }
+  }
 }
