@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "With zero-based indices the paper’s cometric index is the sum of the indices plus one minus the dimension. The branches give zero, one, and the correct positive-index coordinate in order.",
+      "clause": "companion-and-cometric",
+      "conclusion": "The matrix and cometric are fixed functions of the chosen configuration and supply the kinetic terms of all the integrals.",
+      "definitions": "The companion has the negative coordinate column and unit superdiagonal. The metric uses the paper’s reversed-index Hankel entries with unit antidiagonal.",
+      "dependencies": "Equation (18) fixes the companion matrix and equation (19) fixes the cometric. The companion polynomial in the preceding Lean definition is its determinant polynomial.",
+      "hypotheses": "The final conjunction forces both dimensions to be positive. The configuration space uses real coordinates in every dimension.",
+      "nonvacuity": "The antidiagonal entries are all one and all entries on the lower-index side are zero, so the cometric is invertible at every real configuration.",
+      "quantifiers": "The finite configuration has one real coordinate for each index below the existentially chosen positive reduction dimension.",
+      "scope_and_credit": "Bolsinov, Konyaev, and Matveev provide this companion model on page 18. The target applies their model to the existence question on page 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The summation includes the constant coefficient and omits the term immediately below the leading monomial. Nonzero constant denominators are permitted.",
+      "clause": "normalized-separation-parameters",
+      "conclusion": "The selected coefficients and denominator specify the rational separation function used for the potential throughout the system.",
+      "definitions": "The leading monomial is monic of degree twice the reduction dimension plus the component count. The remaining coefficient indices range from two through that degree.",
+      "dependencies": "The parameter count comes from the BKM construction on page 7 and the normalization from equation (24) on page 20.",
+      "hypotheses": "The final conjunction requires a nonzero denominator with natural degree at most the component count, so its natural degree gives the ordinary polynomial bound.",
+      "nonvacuity": "For two configuration coordinates and one component, any real monic quintic with zero fourth-degree term and denominator one satisfies the parameter constraints.",
+      "quantifiers": "The outer existentials choose both dimensions, a real coefficient sequence, and a real denominator polynomial, followed by the constraints on those choices.",
+      "scope_and_credit": "Equation (24) is the authors’ separation family for the finite-dimensional reductions used in Problem 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cancellation allows removable singularities. A true spectral pole is excluded whether its eigenvalue is real or nonreal, and multiplicity alone never excludes a point.",
+      "clause": "reduction-and-regular-domain",
+      "conclusion": "The witness lies in the domain where the rational function of the companion is well defined after cancellation.",
+      "definitions": "Real polynomial coprimality of the reduced denominator and characteristic polynomial is equivalent to their having no common root over the complex numbers.",
+      "dependencies": "The rational-function reading follows the discussion immediately before Proposition 3.3. Lean uses the characteristic polynomial and coprimality to express invertibility.",
+      "hypotheses": "Both original polynomials are factored by the same polynomial. The nonzero original denominator forces the common factor and reduced denominator to be nonzero.",
+      "nonvacuity": "With denominator one all real companion configurations are regular, including the configurations with nonreal or repeated eigenvalues.",
+      "quantifiers": "For each chosen original numerator and denominator the proposition selects a common factor and coprime quotients, and requires the chosen point to be regular.",
+      "scope_and_credit": "The source allows rational potentials with singularities. Cancellation and coprimality make the corresponding regular domain explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full momentum fiber is present at every regular configuration. The form includes one summand for each coordinate and its paired momentum.",
+      "clause": "canonical-phase-and-symplectic-form",
+      "conclusion": "The canonical alternating bilinear form is the one preserved by the linear equivalence in the Williamson condition.",
+      "definitions": "The ordered configuration and momentum factors are the canonical cotangent coordinates. Each summand evaluates the wedge of one coordinate differential and its conjugate momentum differential.",
+      "dependencies": "The source uses canonical cotangent coordinates in Section 2.3 and the companion-coordinate Hamiltonian in equation (21).",
+      "hypotheses": "The base configuration is regular by the final conjunction. Its regular neighborhood is open, so the ambient finite real phase vector space is its tangent model.",
+      "nonvacuity": "In each coordinate pair the form evaluates to one on the ordered configuration and momentum basis vectors and is nondegenerate on the product.",
+      "quantifiers": "At a regular real configuration the momentum coordinates range over all real cotangent vectors, and the symplectic identity tests all tangent-vector pairs.",
+      "scope_and_credit": "The frozen manuscript spells out the canonical cotangent convention used for the reductions of Bolsinov, Konyaev, and Matveev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The modulus is the full characteristic polynomial, so repeated roots retain all multiplicities. The zero remainder is included, and no equation is imposed at a pole.",
+      "clause": "potential-remainder",
+      "conclusion": "Multiplying by the denominator inverse gives exactly the paper’s matrix potential. Uniqueness of the low-degree representative fixes every coefficient on the regular domain.",
+      "definitions": "The finite sum encodes the coefficients of the polynomial in descending powers below the reduction dimension. Divisibility of denominator times remainder minus numerator is the stated congruence.",
+      "dependencies": "Section 2.3 and the discussion preceding equation (21) define the coefficients by expansion in powers of the companion. The local separation formula is consistent with this expansion.",
+      "hypotheses": "The companion is cyclic, so its characteristic polynomial is also its minimal polynomial. Regularity makes the reduced denominator invertible in the corresponding quotient ring.",
+      "nonvacuity": "A monic characteristic polynomial gives a polynomial remainder of degree below the dimension. Inverting the reduced denominator there yields the required representative at every regular point.",
+      "quantifiers": "The potential coefficient function is chosen once for the system. The final universal condition applies its defining congruence at every regular configuration.",
+      "scope_and_credit": "The remainder presentation formalizes the matrix identity of the original authors throughout the regular companion-coordinate domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-index adjugate coefficient is the identity because its lower-power sum is empty. The coefficient formula remains defined at repeated eigenvalues.",
+      "clause": "adjugate-and-first-integrals",
+      "conclusion": "The three finite sums give one half the cometric evaluation plus the corresponding potential coefficient. Index zero yields the Hamiltonian of equation (21).",
+      "definitions": "The adjugate coefficient of index i is the i-th companion power plus lower powers weighted by the characteristic coefficients. The inner sum in the integral applies the transpose to the momentum.",
+      "dependencies": "The adjugate is on page 18, and equation (21) together with Proposition 3.2 supplies the integral formula on page 19.",
+      "hypotheses": "The cometric and the potential coefficients are those already fixed by the same original parameters. The canonical pairing uses the transformed covector in the first slot.",
+      "nonvacuity": "For any admissible parameters the expressions give all integrals on the regular cotangent domain. Proposition 3.2 supplies their interpretation as commuting first integrals.",
+      "quantifiers": "The formulas give one real-valued integral for each index from zero through one less than the reduction dimension, at every regular phase point.",
+      "scope_and_credit": "Propositions 3.2 and 3.3 provide integrability and local separation for the authors’ construction. The audit uses their integral formulas to identify the frozen system.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal differential condition includes the Hamiltonian and all remaining integrals. Regularity allows an ambient derivative because the phase domain is open near the point.",
+      "clause": "existence-and-rank-zero",
+      "conclusion": "The body requires a joint rank-zero equilibrium and passes the same system and point to its Williamson condition.",
+      "definitions": "The vanishing Fréchet differentials in the canonical local phase model express zero rank of the joint map of all first integrals.",
+      "dependencies": "Problem 2 asks directly for focus points in the equilibrium bullet and identifies the equilibria as rank zero. Proposition 3.2 fixes the full joint map.",
+      "hypotheses": "The point lies over a regular configuration where the coefficient function agrees locally with the analytic rational matrix expression. All first derivatives therefore have their usual meaning.",
+      "nonvacuity": "The rank condition tests the actual first derivatives of the prescribed integrals. On the regular open set the potential congruence determines the coefficient function locally.",
+      "quantifiers": "The proposition existentially chooses one admissible system and one phase point. Within that choice it tests every index of the integral map.",
+      "scope_and_credit": "The affirmative existence proposition represents the last question of the second bullet on page 21, posed by Bolsinov, Konyaev, and Matveev.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each focus block consumes two coordinate pairs and both generators occur in consecutive slots. The dimension identity implies at least two degrees of freedom.",
+      "clause": "nondegenerate-williamson-focus-type",
+      "conclusion": "Equality of real spans with the complete standard Williamson generators gives nondegeneracy and at least one focus block with both displayed generators.",
+      "definitions": "The homogeneous quadratic parts are one half of the Hessian evaluated twice on the variation. Pullback by the isomorphism expresses them in the normal coordinates.",
+      "dependencies": "The Williamson normal form makes the meaning of a nondegenerate focus point explicit in the authors’ equilibrium question on page 21.",
+      "hypotheses": "The number of focus blocks is positive and the elliptic, hyperbolic, and doubled focus counts use exactly the full configuration dimension.",
+      "nonvacuity": "The standard generators are linearly independent, with separate coordinates for distinct blocks. Equality of spans enforces full dimension of the quadratic data.",
+      "quantifiers": "The proposition chooses three natural block counts and a real linear isomorphism and checks preservation of the symplectic form on every pair of tangent vectors.",
+      "scope_and_credit": "The original authors ask whether focus points occur. This encoding tests the local type of an equilibrium within their finite-dimensional companion family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "364737f50196ad7f389958a9fd21762a16dc6aa3a55aa6974b42bd4c1a9924dd",
+  "repository": "lean4human/L4H-20261210-215934-92B9-BKMProblemTwoFocusEquilibria",
+  "reviewer_operation": "site-review-A7Xn2SL3vyRGgKKHzvJSecSKho3b67QY3SSF45_iLCw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The question in the second bullet of Problem 2 asks for existence of a focus equilibrium. The manuscript and the frozen proposition account for the positive dimensions and the real rational separation data of equation (24), the companion model and cometric, the potential over its regular domain, and all commuting integrals of Proposition 3.2. The conclusion tests full rank zero and the full nondegenerate Williamson span with at least one focus block at the same regular point. The neighboring requests for classification, fiber invariants, and orbit asymptotics have their own coordinates on page 21.",
+  "source_digest": "c7efd5f2c86f399890081742c2c7c867a41289e1910c67c7b7feaa540800edc7",
+  "target_id": "proposition"
+}

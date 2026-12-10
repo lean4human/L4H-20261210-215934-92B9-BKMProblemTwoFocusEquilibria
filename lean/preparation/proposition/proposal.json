@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N,n\\ge 1$ and let $w=(w_1,\\ldots,w_N)\\in\\mathbb R^N$ be the real companion coordinates. Set $w_0=1$ and $w_j=0$ for $j<0$. The companion matrix $M(w)$ has first column $(-w_1,\\ldots,-w_N)^{\\mathsf T}$, ones just above the main diagonal, and zeros elsewhere. The contravariant metric in equation (19) has entries $g^{ij}(w)=w_{i+j-N-1}$ for $1\\le i,j\\le N$.",
+      "id": "companion-and-cometric",
+      "lean_fragment": "    let Configuration : Type := Fin N → ℝ\n    let Phase : Type := Configuration × Configuration\n    let characteristic (w : Configuration) : Polynomial ℝ :=\n      Polynomial.X ^ N +\n        Finset.univ.sum (fun i : Fin N =>\n          Polynomial.C (w i) * Polynomial.X ^ (N - 1 - i.val))\n    let companion (w : Configuration) : Matrix (Fin N) (Fin N) ℝ :=\n      fun i j => if j.val = 0 then -w i else if j.val = i.val + 1 then 1 else 0\n    let cometric (w : Configuration) : Matrix (Fin N) (Fin N) ℝ :=\n      fun i j =>\n        if i.val + j.val + 1 < N then 0\n        else if i.val + j.val + 1 = N then 1\n        else if hk : i.val + j.val - N < N then w ⟨i.val + j.val - N, hk⟩\n        else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the separation function from equation (24)\n$$\nf(t)=\\frac{c(t)}{m(t)},\\qquad\nc(t)=t^{2N+n}+\\sum_{j=2}^{2N+n}c_jt^{2N+n-j},\n\\qquad 0\\ne m\\in\\mathbb R[t],\\quad \\deg m\\le n.\n$$",
+      "id": "normalized-separation-parameters",
+      "lean_fragment": "    let normalizedNumerator (c : ℕ → ℝ) : Polynomial ℝ :=\n      Polynomial.X ^ (2 * N + n) +\n        (Finset.range (2 * N + n - 1)).sum (fun j =>\n          Polynomial.C (c (j + 2)) * Polynomial.X ^ (2 * N + n - 2 - j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $f=\\widehat c/\\widehat m$ after cancelling common factors. The real configuration domain consists of all $w$ for which $\\widehat m$ vanishes at no complex eigenvalue of $M(w)$.",
+      "id": "reduction-and-regular-domain",
+      "lean_fragment": "    ∃ (c : ℕ → ℝ) (m common numerator denominator : Polynomial ℝ)\n      (g : Configuration → Configuration) (x : Phase),\n      0 < N ∧ 0 < n ∧ m ≠ 0 ∧ m.natDegree ≤ n ∧\n      normalizedNumerator c = common * numerator ∧\n      m = common * denominator ∧ IsCoprime numerator denominator ∧\n      (∀ w : Configuration,\n        regularConfiguration denominator w →\n          representsPotential numerator denominator w (g w)) ∧\n      regularConfiguration denominator x.1 ∧\n      isFocusEquilibrium (integral g) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The phase space is the cotangent bundle of this domain with canonical symplectic form $\\omega=\\sum_{i=1}^N dw_i\\wedge dp_i$.",
+      "id": "canonical-phase-and-symplectic-form",
+      "lean_fragment": "    let omega (u v : Phase) : ℝ :=\n      Finset.univ.sum (fun i : Fin N => u.1 i * v.2 i - u.2 i * v.1 i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $S=f(M)=\\widehat c(M)\\widehat m(M)^{-1}=\\sum_{i=0}^{N-1}g_{i+1}(w)M^{N-1-i}$. Equivalently, for $\\chi_w(t)=\\det(tI-M(w))$ the polynomial $R_w(t)=\\sum_{i=0}^{N-1}g_{i+1}(w)t^{N-1-i}$ is the unique polynomial of degree less than $N$ satisfying $\\widehat mR_w\\equiv\\widehat c\\pmod{\\chi_w}$. This congruence uses the full characteristic polynomial, including all eigenvalue multiplicities.",
+      "id": "potential-remainder",
+      "lean_fragment": "    let representsPotential (numerator denominator : Polynomial ℝ)\n        (w coefficients : Configuration) : Prop :=\n      let R : Polynomial ℝ :=\n        Finset.univ.sum (fun i : Fin N =>\n          Polynomial.C (coefficients i) * Polynomial.X ^ (N - 1 - i.val))\n      characteristic w ∣ denominator * R - numerator",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With $A_\\lambda=\\operatorname{adj}(\\lambda I-M)=\\sum_{i=0}^{N-1}\\lambda^{N-1-i}A_i$, use the commuting integrals\n$$\nH_i(w,p)=\\tfrac12g^{-1}(A_i^*p,p)+g_{i+1}(w),\\qquad 0\\le i<N.\n$$\nThe Hamiltonian in equation (21) is $H=H_0$.",
+      "id": "adjugate-and-first-integrals",
+      "lean_fragment": "    let integral (g : Configuration → Configuration) (i : Fin N) (x : Phase) : ℝ :=\n      let A := adjugateCoefficient x.1 i\n      let G := cometric x.1\n      (Finset.univ.sum (fun j : Fin N =>\n        Finset.univ.sum (fun k : Fin N =>\n          (Finset.univ.sum (fun l : Fin N => A l j * x.2 l)) * G j k * x.2 k))) / 2\n        + g x.1 i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether the Benenti reductions defined below admit a rank-zero focus equilibrium. In other words, does there exist an admissible choice of dimensions and polynomials, and a phase point $a$ in the resulting system, such that $dH_i(a)=0$ for every $0\\le i<N$ and the span of the quadratic parts of the $H_i$ at $a$ has nondegenerate Williamson type with at least one focus–focus block?",
+      "id": "existence-and-rank-zero",
+      "lean_fragment": "    let isFocusEquilibrium (H : Fin N → Phase → ℝ) (x : Phase) : Prop :=\n      (∀ i, fderiv ℝ (H i) x = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here nondegenerate Williamson type means that some real linear symplectic coordinates on the tangent space at $a$ put that span into the direct sum of elliptic, hyperbolic, and focus–focus blocks. Each focus–focus block has two coordinate pairs and the generators $q_1p_1+q_2p_2$ and $q_1p_2-q_2p_1$ on its own coordinates.",
+      "id": "nondegenerate-williamson-focus-type",
+      "lean_fragment": "    let quadraticPart (H : Phase → ℝ) (x : Phase) : Phase → ℝ :=\n      fun v => ((fderiv ℝ (fderiv ℝ H) x) v) v / 2\n    let omega (u v : Phase) : ℝ :=\n      Finset.univ.sum (fun i : Fin N => u.1 i * v.2 i - u.2 i * v.1 i)\n    let coordinate (q : Configuration) (j : ℕ) : ℝ :=\n      if hj : j < N then q ⟨j, hj⟩ else 0\n    let williamsonQuadratic (e h : ℕ) (i : Fin N) (v : Phase) : ℝ :=\n      let q := coordinate v.1\n      let p := coordinate v.2\n      if i.val < e then (q i.val ^ 2 + p i.val ^ 2) / 2\n      else if i.val < e + h then q i.val * p i.val\n      else\n        let offset := i.val - (e + h)\n        let j := e + h + 2 * (offset / 2)\n        if offset % 2 = 0 then q j * p j + q (j + 1) * p (j + 1)\n        else q j * p (j + 1) - q (j + 1) * p j\n    let isFocusEquilibrium (H : Fin N → Phase → ℝ) (x : Phase) : Prop :=\n      (∀ i, fderiv ℝ (H i) x = 0) ∧\n      ∃ e h b : ℕ, 0 < b ∧ e + h + 2 * b = N ∧\n        ∃ T : Phase ≃ₗ[ℝ] Phase,\n          (∀ u v, omega (T u) (T v) = omega u v) ∧\n          Submodule.span ℝ (Set.range fun i : Fin N => fun v : Phase =>\n            quadraticPart (H i) x (T v)) =\n          Submodule.span ℝ (Set.range (williamsonQuadratic e h : Fin N → Phase → ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-474ccdd90d2e2b5a7205e30d1d59d3060456ef2f",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition asks whether one admissible reduction has an equilibrium at which every first integral has zero differential and the quadratic parts have nondegenerate Williamson type with at least one focus block.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev, and Vladimir S. Matveev asked this question in the second bullet of Problem 2 on page 21 of their November 2026 preprint. Their Propositions 3.2 and 3.3 give the commuting integrals and local separation relation.",
+      "motivation": "Focus equilibria connect the rational separation function of the BKM Benenti reductions to the local geometry of singular Liouville fibrations. They are a source of possible Hamiltonian monodromy.",
+      "statement": "Determine whether the Benenti reductions defined below admit a rank-zero focus equilibrium. In other words, does there exist an admissible choice of dimensions and polynomials, and a phase point $a$ in the resulting system, such that $dH_i(a)=0$ for every $0\\le i<N$ and the span of the quadratic parts of the $H_i$ at $a$ has nondegenerate Williamson type with at least one focus–focus block?\n\nHere nondegenerate Williamson type means that some real linear symplectic coordinates on the tangent space at $a$ put that span into the direct sum of elliptic, hyperbolic, and focus–focus blocks. Each focus–focus block has two coordinate pairs and the generators $q_1p_1+q_2p_2$ and $q_1p_2-q_2p_1$ on its own coordinates.",
+      "title": "Do focus equilibria occur in the BKM Benenti reductions?"
+    },
+    "zh": {
+      "contribution": "形式化命题询问能否选取一个符合原文条件的约化系统，使它在某平衡点的全部第一积分微分为零，且这些积分的二次部分具有至少含一个焦点—焦点块的非退化 Williamson 型。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 在二〇二六年十一月预印本第 21 页第 2 题第二条提出此问。原作者的命题 3.2 和 3.3 给出对易积分与局部分离关系。",
+      "motivation": "BKM 的 Benenti 约化中的焦点型平衡点把有理分离函数与奇异刘维尔纤维化的局部几何联系起来，此类奇点可能产生哈密顿单值化现象。",
+      "statement": "判定下述 Benenti 约化系统中是否存在秩零的焦点型平衡点。也就是说，能否选取符合条件的维数与多项式，并在所得系统的相空间中找到一点 $a$，使得每个 $0\\le i<N$ 都满足 $dH_i(a)=0$，且各 $H_i$ 在 $a$ 处的二次部分张成非退化的 Williamson 型，其中至少含一个焦点—焦点块？\n\n这里的非退化 Williamson 型是指，在 $a$ 处的切空间上，存在实线性辛坐标，使此张成空间成为椭圆块、双曲块和焦点—焦点块的直和。每个焦点—焦点块占用两对坐标，其自身坐标下的两个生成元为 $q_1p_1+q_2p_2$ 和 $q_1p_2-q_2p_1$。",
+      "title": "BKM 的 Benenti 约化系统中是否存在焦点型平衡点？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215934-92B9-BKMProblemTwoFocusEquilibria",
+  "review_scope": {
+    "boundary_cases": "Cancellation removes removable singularities before the regularity test. Full characteristic multiplicities are retained in the potential congruence. A focus block needs two coordinate pairs, and the block count excludes a focus equilibrium in one degree of freedom.",
+    "correspondence": {
+      "conclusion": "There exists an admissible system and a real phase point at which the differential of every integral is zero and the span of the quadratic parts is symplectically equivalent to a full Williamson block span containing a focus block.",
+      "correspondence": "Zero-based finite indices represent all integrals. Coprimality and polynomial divisibility specify the matrix potential on the regular open set. The real linear equivalence preserves the canonical form, and equality of spans encodes the full Williamson normal form.",
+      "definitions": "Equations (18), (19), (21), and (24) together with Proposition 3.2 determine the companion, cometric, separation potential, and joint integral map. The manuscript expresses spectral regularity and the quadratic Williamson condition explicitly.",
+      "hypotheses": "The reduction dimension and the component count are positive integers. The real monic numerator has the prescribed degree and zero next coefficient. The real nonzero denominator has bounded degree. The phase point lies where the reduced denominator is invertible on the spectrum.",
+      "reviewer": "site-review-A7Xn2SL3vyRGgKKHzvJSecSKho3b67QY3SSF45_iLCw",
+      "scope": "The target is the explicit focus existence subquestion in the companion reductions with the separation family in equation (24). The general analytic construction supplies context. Classification of all singular fibers, equilibria, and trajectories belongs to the other questions.",
+      "source_statement": "Section 3, Problem 2, second bullet ends with the question “Are there any focus points?” on page 21. That bullet asks about equilibria of the system generated by equation (21)."
+    },
+    "dependencies": "The Lean target imports Mathlib for real polynomials, finite matrices, Fréchet derivatives, and linear algebra. Its mathematical inputs are the original companion construction and standard Williamson generators.",
+    "domains": "The cotangent phase variables and all polynomial coefficients are real. Spectra are tested over the complex numbers, which includes real eigenvalues. The regular base is the nonvanishing set of the determinant of the reduced denominator evaluated at the companion matrix.",
+    "nonvacuity": "Admissible parameter choices with constant denominator give nonempty regular phase spaces. The congruence fixes the actual local potential, and the span condition requires both independent generators of at least one focus block.",
+    "preparer": "site-publication-474ccdd90d2e2b5a7205e30d1d59d3060456ef2f",
+    "reviewer": "site-review-A7Xn2SL3vyRGgKKHzvJSecSKho3b67QY3SSF45_iLCw",
+    "source_sha256": "c7efd5f2c86f399890081742c2c7c867a41289e1910c67c7b7feaa540800edc7",
+    "target_digest": "9eb317cec699952deb2356c1a41463155e0a571da6bd32b41e764aee616c5677"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 3, pp. 20–21, Problem 2, second bullet, final question on p. 21. Companion reductions in equations (18)–(24).",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev, and Matveev posed the question. Propositions 3.2 and 3.3 provide the integrals and the local separation formula for their construction.",
+    "revision": "474ccdd90d2e2b5a7205e30d1d59d3060456ef2f",
+    "sha256": "c7efd5f2c86f399890081742c2c7c867a41289e1910c67c7b7feaa540800edc7"
+  },
+  "source_digest": "c7efd5f2c86f399890081742c2c7c867a41289e1910c67c7b7feaa540800edc7",
+  "sources": {
+    "README.md": {
+      "sha256": "c7efd5f2c86f399890081742c2c7c867a41289e1910c67c7b7feaa540800edc7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (N n : ℕ),\n    let Configuration : Type := Fin N → ℝ\n    let Phase : Type := Configuration × Configuration\n    let characteristic (w : Configuration) : Polynomial ℝ :=\n      Polynomial.X ^ N +\n        Finset.univ.sum (fun i : Fin N =>\n          Polynomial.C (w i) * Polynomial.X ^ (N - 1 - i.val))\n    let companion (w : Configuration) : Matrix (Fin N) (Fin N) ℝ :=\n      fun i j => if j.val = 0 then -w i else if j.val = i.val + 1 then 1 else 0\n    let cometric (w : Configuration) : Matrix (Fin N) (Fin N) ℝ :=\n      fun i j =>\n        if i.val + j.val + 1 < N then 0\n        else if i.val + j.val + 1 = N then 1\n        else if hk : i.val + j.val - N < N then w ⟨i.val + j.val - N, hk⟩\n        else 0\n    let adjugateCoefficient (w : Configuration) (i : Fin N) :\n        Matrix (Fin N) (Fin N) ℝ :=\n      let M := companion w\n      M ^ i.val + Finset.univ.sum (fun j : Fin N =>\n        if j.val < i.val then w j • M ^ (i.val - 1 - j.val) else 0)\n    let normalizedNumerator (c : ℕ → ℝ) : Polynomial ℝ :=\n      Polynomial.X ^ (2 * N + n) +\n        (Finset.range (2 * N + n - 1)).sum (fun j =>\n          Polynomial.C (c (j + 2)) * Polynomial.X ^ (2 * N + n - 2 - j))\n    let regularConfiguration (denominator : Polynomial ℝ) (w : Configuration) : Prop :=\n      IsCoprime (characteristic w) denominator\n    let representsPotential (numerator denominator : Polynomial ℝ)\n        (w coefficients : Configuration) : Prop :=\n      let R : Polynomial ℝ :=\n        Finset.univ.sum (fun i : Fin N =>\n          Polynomial.C (coefficients i) * Polynomial.X ^ (N - 1 - i.val))\n      characteristic w ∣ denominator * R - numerator\n    let integral (g : Configuration → Configuration) (i : Fin N) (x : Phase) : ℝ :=\n      let A := adjugateCoefficient x.1 i\n      let G := cometric x.1\n      (Finset.univ.sum (fun j : Fin N =>\n        Finset.univ.sum (fun k : Fin N =>\n          (Finset.univ.sum (fun l : Fin N => A l j * x.2 l)) * G j k * x.2 k))) / 2\n        + g x.1 i\n    let quadraticPart (H : Phase → ℝ) (x : Phase) : Phase → ℝ :=\n      fun v => ((fderiv ℝ (fderiv ℝ H) x) v) v / 2\n    let omega (u v : Phase) : ℝ :=\n      Finset.univ.sum (fun i : Fin N => u.1 i * v.2 i - u.2 i * v.1 i)\n    let coordinate (q : Configuration) (j : ℕ) : ℝ :=\n      if hj : j < N then q ⟨j, hj⟩ else 0\n    let williamsonQuadratic (e h : ℕ) (i : Fin N) (v : Phase) : ℝ :=\n      let q := coordinate v.1\n      let p := coordinate v.2\n      if i.val < e then (q i.val ^ 2 + p i.val ^ 2) / 2\n      else if i.val < e + h then q i.val * p i.val\n      else\n        let offset := i.val - (e + h)\n        let j := e + h + 2 * (offset / 2)\n        if offset % 2 = 0 then q j * p j + q (j + 1) * p (j + 1)\n        else q j * p (j + 1) - q (j + 1) * p j\n    let isFocusEquilibrium (H : Fin N → Phase → ℝ) (x : Phase) : Prop :=\n      (∀ i, fderiv ℝ (H i) x = 0) ∧\n      ∃ e h b : ℕ, 0 < b ∧ e + h + 2 * b = N ∧\n        ∃ T : Phase ≃ₗ[ℝ] Phase,\n          (∀ u v, omega (T u) (T v) = omega u v) ∧\n          Submodule.span ℝ (Set.range fun i : Fin N => fun v : Phase =>\n            quadraticPart (H i) x (T v)) =\n          Submodule.span ℝ (Set.range (williamsonQuadratic e h : Fin N → Phase → ℝ))\n    ∃ (c : ℕ → ℝ) (m common numerator denominator : Polynomial ℝ)\n      (g : Configuration → Configuration) (x : Phase),\n      0 < N ∧ 0 < n ∧ m ≠ 0 ∧ m.natDegree ≤ n ∧\n      normalizedNumerator c = common * numerator ∧\n      m = common * denominator ∧ IsCoprime numerator denominator ∧\n      (∀ w : Configuration,\n        regularConfiguration denominator w →\n          representsPotential numerator denominator w (g w)) ∧\n      regularConfiguration denominator x.1 ∧\n      isFocusEquilibrium (integral g) x\n",
+    "state": "preparing",
+    "target_digest": "9eb317cec699952deb2356c1a41463155e0a571da6bd32b41e764aee616c5677"
+  },
+  "target_id": "proposition"
+}
